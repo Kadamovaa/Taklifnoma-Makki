@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahbuba — Qiz bazmi taklifnomasi</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bordo-dark: #3b0813;
+            --bordo-main: #5c0f20;
+            --bordo-light: #7a162c;
+            --cream-bg: #f6efe4;
+            --cream-card: #fbf7f0;
+            --gold-main: #d4b06a;
+            --gold-light: #f0dcb0;
+            --gold-dark: #b38e46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            background-color: var(--bordo-dark);
+            color: var(--gold-light);
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        body.opened {
+            overflow-y: auto;
+        }
+
+        /* ================= 0. KIRISH EKRANI (M MUHRI) ================= */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, var(--bordo-light) 0%, var(--bordo-dark) 100%);
+            transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.2s ease;
+        }
+
+        #intro-screen.slide-away {
+            transform: translateX(105%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .seal-btn {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .seal-btn:hover {
+            transform: scale(1.06);
+        }
+
+        .seal-ring-outer {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            border: 1px solid var(--gold-main);
+            box-shadow: 0 0 30px rgba(212, 176, 106, 0.25);
+            animation: rotateSlow 24s linear infinite;
+        }
+
+        .seal-ring-inner {
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border-radius: 50%;
+            border: 1px dashed rgba(212, 176, 106, 0.55);
+        }
+
+        .seal-m {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.8rem;
+            font-weight: 400;
+            color: var(--gold-light);
+            padding-right: 6px;
+            text-shadow: 0 2px 15px rgba(212, 176, 106, 0.4);
+        }
+
+        .intro-hint {
+            margin-top: 26px;
+            font-size: 1.05rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-main);
+            font-weight: 300;
+            animation: pulseOpacity 2.5s infinite ease-in-out;
+            cursor: pointer;
+        }
+
+        /* ================= ASOSIY KONTENT ================= */
+        #main-content {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            transform: translateX(-100%);
+            opacity: 0;
+            transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
+        }
+
+        #main-content.reveal {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 22px;
+            overflow: hidden;
+        }
+
+        .bordo-section {
+            background: radial-gradient(circle at 35% 30%, var(--bordo-light) 0%, var(--bordo-main) 50%, var(--bordo-dark) 100%);
+        }
+
+        .cream-section {
+            background-color: var(--cream-bg);
+            color: var(--bordo-main);
+        }
+
+        .sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(240, 220, 176, 0.8) 0%, rgba(212, 176, 106, 0) 70%);
+            pointer-events: none;
+            animation: floatSparkle 8s infinite ease-in-out;
+        }
+
+        /* ================= 1-SAHIFA ================= */
+        .page-1 {
+            background-color: var(--cream-bg);
+            padding: 25px 18px;
+        }
+
+        .leaf-ornament-top {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 230px;
+            height: 280px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .arch-card {
+            position: relative;
+            width: 100%;
+            min-height: 92vh;
+            border-radius: 240px 240px 24px 24px;
+            background: radial-gradient(circle at 35% 25%, var(--bordo-light) 0%, var(--bordo-main) 55%, var(--bordo-dark) 100%);
+            border: 1.5px solid var(--gold-main);
+            box-shadow: 0 15px 40px rgba(42, 4, 12, 0.35), inset 0 0 0 6px rgba(246, 239, 228, 0.08);
+            padding: 75px 22px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .arch-inner-line {
+            position: absolute;
+            top: 7px; left: 7px; right: 7px; bottom: 7px;
+            border-radius: 235px 235px 18px 18px;
+            border: 1px solid rgba(212, 176, 106, 0.45);
+            pointer-events: none;
+        }
+
+        .tiny-label {
+            font-size: 0.82rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold-main);
+            font-weight: 300;
+        }
+
+        .gold-line {
+            width: 90px;
+            height: 1px;
+            background-color: rgba(212, 176, 106, 0.5);
+            margin: 14px auto;
+        }
+
+        .italic-greeting {
+            font-size: 1.45rem;
+            font-style: italic;
+            color: var(--gold-light);
+            margin: 10px 0 14px;
+            font-weight: 300;
+        }
+
+        .invite-desc {
+            font-size: 1.22rem;
+            line-height: 1.55;
+            color: rgba(240, 220, 176, 0.9);
+            max-width: 310px;
+            font-weight: 300;
+        }
+
+        .bride-script {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.6rem;
+            font-weight: 400;
+            color: var(--gold-main);
+            line-height: 1.1;
+            margin: 14px 0 8px;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .diamond-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin: 18px 0;
+        }
+        .diamond-divider span.line {
+            width: 75px;
+            height: 1px;
+            background: rgba(212, 176, 106, 0.45);
+        }
+        .diamond-divider span.diamond {
+            width: 7px;
+            height: 7px;
+            background: var(--gold-main);
+            transform: rotate(45deg);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .info-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .info-icon {
+            width: 28px;
+            height: 28px;
+            stroke: var(--gold-main);
+            stroke-width: 1.3;
+            fill: none;
+            margin-bottom: 10px;
+        }
+
+        .info-head {
+            font-size: 0.72rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold-main);
+            margin-bottom: 6px;
+        }
+
+        .info-val {
+            font-size: 1.05rem;
+            line-height: 1.3;
+            color: var(--gold-light);
+            font-weight: 300;
+        }
+
+        .batafsil-link {
+            margin-top: 24px;
+            text-decoration: none;
+            color: var(--gold-main);
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.85;
+            animation: bounceDown 2s infinite;
+        }
+
+        /* ================= 2-SAHIFA (ONLINE TAYMER) ================= */
+        .script-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            font-weight: 400;
+            color: var(--gold-main);
+            margin: 6px 0 32px;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 390px;
+            margin-bottom: 36px;
+        }
+
+        .timer-box {
+            border: 1px solid rgba(212, 176, 106, 0.45);
+            border-radius: 16px;
+            padding: 18px 4px;
+            background: rgba(42, 4, 12, 0.25);
+        }
+
+        .timer-num {
+            font-size: 2.1rem;
+            font-weight: 300;
